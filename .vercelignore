@@ -1,0 +1,7 @@
+# Files that stay in the repo but are never deployed to lunaclara.studio
+.DS_Store
+**/.DS_Store
+changes.log
+LunaClara_Logo.png
+assets/Logo_circle.png
+assets/FORMS/

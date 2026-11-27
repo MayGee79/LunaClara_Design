@@ -609,15 +609,42 @@ a:hover {
   display: inline-block;
   margin: 0 0 1rem;
   padding: 0.3rem 0.55rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   font-weight: 600;
+  line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   background: var(--butter);
   border: 3px solid var(--border);
   border-radius: var(--btn-radius);
   box-shadow: var(--shadow-sm);
+}
+
+/* Keep every hero child inside its column (badge + buttons overflowed at ~1024px) */
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-copy > * {
+  max-width: 100%;
+}
+
+@media (max-width: 859px) {
+  .hero-badge {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+    font-size: 0.7rem;
+    letter-spacing: 0.035em;
+    padding: 0.4rem 0.55rem;
+    text-align: center;
+  }
 }
 
 .hero-title {
