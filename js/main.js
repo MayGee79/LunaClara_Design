@@ -1,3 +1,9 @@
+/* Formspree AJAX: queue the contact form init until the (deferred) library loads. */
+if (document.getElementById("contact-form")) {
+  window.formspree = window.formspree || function () { (window.formspree.q = window.formspree.q || []).push(arguments); };
+  window.formspree("initForm", { formElement: "#contact-form", formId: "mqegjlgr" });
+}
+
 (function () {
   "use strict";
 

@@ -1,0 +1,4 @@
+Contact: mailto:hello@lunaclara.studio
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://lunaclara.studio/.well-known/security.txt

@@ -1,5 +1,13 @@
 # LunaClara Design — change log
 
+## 2026-11-27 (security)
+- Formspree AJAX self-hosted and pinned: `js/vendor/formspree-ajax-1.1.5.js` (was floating `unpkg.com/@formspree/ajax@1`). Init stub moved into `js/main.js`.
+- Inline GA/consent scripts moved to `js/analytics-init.js` (home + privacy) so the CSP needs no inline-script allowance on main pages.
+- `vercel.json`: `Content-Security-Policy-Report-Only` (self, Google Fonts, GA/GTM, Formspree; onboarding/brief pages also allow inline scripts). Switch the header name to `Content-Security-Policy` to enforce once the console shows no reports.
+- HSTS now `includeSubDomains; preload`.
+- Added `/.well-known/security.txt` (expires 2027-11-27 — renew yearly).
+- DNS (do at Namecheap): CAA `0 issue "letsencrypt.org"`; DMARC TXT on `_dmarc`.
+
 ## 2026-11-27
 - Deploy: `.vercelignore` keeps `changes.log`, `LunaClara_Logo.png`, `assets/Logo_circle.png`, `assets/FORMS/` and `.DS_Store` off the live site.
 - `vercel.json`: www → apex 301 redirect; security headers (nosniff, referrer policy, frame options, permissions policy); `X-Robots-Tag: noindex` on onboarding pages and `assets/brief/`. Same noindex added as meta tags in those pages.
