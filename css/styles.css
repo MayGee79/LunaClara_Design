@@ -865,6 +865,17 @@ a:hover {
   scrollbar-width: thin;
 }
 
+/* Mobile/tablet: wrap the intro instead of a sideways-scrolling single line */
+@media (max-width: 859px) {
+  .section-collab .section-intro {
+    white-space: normal;
+    overflow-x: visible;
+    letter-spacing: normal;
+    font-size: 1rem;
+    text-wrap: pretty;
+  }
+}
+
 .collab-steps {
   --collab-corner: 1.65rem;
   display: grid;
