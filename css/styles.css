@@ -1578,3 +1578,207 @@ a:hover {
     width: 100%;
   }
 }
+
+/* Offer pop-up — native <dialog> styled as a retro window */
+.offer-dialog {
+  width: min(428px, calc(100vw - 2rem));
+  max-width: none;
+  padding: 0 8px 8px 0; /* room for the hard shadow */
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.offer-dialog::backdrop {
+  background: rgba(42, 32, 24, 0.35);
+}
+
+.offer-dialog-window {
+  background: var(--lavender);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.offer-dialog-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.75rem;
+  background: var(--mint);
+  border-bottom: 4px solid var(--ink);
+}
+
+.offer-dialog-bar-lines {
+  flex: 1;
+  height: 14px;
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 2px, transparent 2px 6px);
+}
+
+.offer-dialog-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 0.4rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.offer-dialog-close:hover,
+.offer-dialog-close:focus-visible {
+  background: var(--hot-pink);
+}
+
+.offer-dialog-close:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.offer-dialog-body {
+  padding: 1.25rem 1.25rem 1.5rem;
+  text-align: center;
+}
+
+.offer-dialog-sticker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.75rem;
+  height: 6.75rem;
+  margin: -0.25rem auto 0.35rem;
+  transform: rotate(-8deg);
+}
+
+.offer-dialog-sticker svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--butter);
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+}
+
+.offer-dialog-sticker span {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.offer-dialog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 5.5vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.offer-dialog-price {
+  margin: 0.4rem 0 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1;
+  text-shadow: 3px 3px 0 var(--hot-pink);
+}
+
+.offer-dialog-actions {
+  display: grid;
+  gap: 0.8rem;
+}
+
+/* The main button takes focus when the window opens: keep it pink, with the ink focus ring */
+.offer-dialog-actions .btn-primary:focus-visible:not(:hover) {
+  background: var(--hot-pink);
+}
+
+.offer-dialog-actions .btn-secondary {
+  background: var(--cream);
+}
+
+.offer-dialog-actions .btn-secondary:hover,
+.offer-dialog-actions .btn-secondary:focus-visible {
+  background: var(--mint);
+}
+
+/* Short, wide screens (a phone held sideways): tighten up so the whole window fits */
+@media (max-height: 540px) and (min-width: 480px) {
+  .offer-dialog-bar {
+    padding-block: 0.25rem;
+  }
+
+  .offer-dialog-close {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .offer-dialog-body {
+    padding: 0.6rem 1.25rem 1rem;
+  }
+
+  .offer-dialog-sticker {
+    width: 4.75rem;
+    height: 4.75rem;
+    margin: 0 auto 0.1rem;
+  }
+
+  .offer-dialog-sticker span {
+    font-size: 0.7rem;
+  }
+
+  .offer-dialog-title {
+    font-size: 1.3rem;
+  }
+
+  .offer-dialog-price {
+    margin: 0.25rem 0 0.7rem;
+    font-size: 2.25rem;
+  }
+
+  .offer-dialog-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .offer-dialog-actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 0.75rem;
+  }
+}
+
+/* The NEW! sticker wiggles once when the window opens */
+@keyframes offer-sticker-wiggle {
+  0%, 100% { transform: rotate(-8deg); }
+  20% { transform: rotate(8deg); }
+  40% { transform: rotate(-16deg); }
+  60% { transform: rotate(2deg); }
+  80% { transform: rotate(-12deg); }
+}
+
+.offer-dialog[open] .offer-dialog-sticker {
+  animation: offer-sticker-wiggle 0.7s ease-in-out 0.3s 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-dialog[open] .offer-dialog-sticker {
+    animation: none;
+  }
+}

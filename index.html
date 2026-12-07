@@ -61,7 +61,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=cursor12">
+  <link rel="stylesheet" href="css/styles.css?v=cursor13">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -233,7 +233,7 @@
               <tbody>
                 <tr>
                   <td>Social Media Sort-Out</td>
-                  <td>2 hours, 1:1, on Zoom or in person. Stop posting and hoping. We fix your profile, make a real post together and plan your next month. Bring a business friend: £200 for two.</td>
+                  <td>2 hours, 1:1, on Zoom or in person. We fix your profile, make a real post together and plan your next month. Bring a business friend: £200 for two.</td>
                   <td class="price">£150</td>
                 </tr>
                 <tr>
@@ -510,7 +510,29 @@
     </div>
   </footer>
 
+  <dialog class="offer-dialog" id="offer-dialog" aria-labelledby="offer-dialog-title" aria-describedby="offer-dialog-price">
+    <div class="offer-dialog-window">
+      <div class="offer-dialog-bar">
+        <span class="offer-dialog-bar-lines" aria-hidden="true"></span>
+        <button type="button" class="offer-dialog-close" aria-label="Close" data-offer-close>&times;</button>
+      </div>
+      <div class="offer-dialog-body">
+        <p class="offer-dialog-sticker">
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,3.0 58.2,13.9 70.4,7.7 73.1,21.1 86.7,20.7 83.3,33.9 95.8,39.5 87.0,50.0 95.8,60.5 83.3,66.1 86.7,79.3 73.1,78.9 70.4,92.3 58.2,86.1 50.0,97.0 41.8,86.1 29.6,92.3 26.9,78.9 13.3,79.3 16.7,66.1 4.2,60.5 13.0,50.0 4.2,39.5 16.7,33.9 13.3,20.7 26.9,21.1 29.6,7.7 41.8,13.9"/></svg>
+          <span>NEW!</span>
+        </p>
+        <h2 class="offer-dialog-title" id="offer-dialog-title">Social Media Sort-Out</h2>
+        <p class="offer-dialog-price" id="offer-dialog-price">£150</p>
+        <div class="offer-dialog-actions">
+          <a class="btn btn-primary" href="#contact" id="offer-dialog-cta">Sort me out</a>
+          <button type="button" class="btn btn-secondary" data-offer-close>Show me the website</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="js/vendor/formspree-ajax-1.1.5.js" defer></script>
   <script src="js/main.js"></script>
+  <script src="js/offer-popup.js?v=1" defer></script>
 </body>
 </html>
