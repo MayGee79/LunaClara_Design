@@ -1705,9 +1705,9 @@ a:hover {
   gap: 0.8rem;
 }
 
-/* The main button takes focus when the window opens: keep it pink, with the ink focus ring */
-.offer-dialog-actions .btn-primary:focus-visible:not(:hover) {
-  background: var(--hot-pink);
+/* The heading takes focus when the window opens; it is not a control, so it shows no ring */
+.offer-dialog-title:focus {
+  outline: none;
 }
 
 .offer-dialog-actions .btn-secondary {

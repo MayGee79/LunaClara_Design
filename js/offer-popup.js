@@ -62,7 +62,9 @@
     }
 
     dialog.showModal();
-    if (cta) cta.focus();
+    /* Start focus on the heading, not a button, so no button opens with a focus ring. */
+    var title = document.getElementById("offer-dialog-title");
+    if (title) title.focus();
   }
 
   /* Remember the close straight away rather than waiting for the dialog's
