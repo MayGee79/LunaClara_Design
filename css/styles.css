@@ -39,6 +39,10 @@ html {
   scroll-margin-top: 6.5rem;
 }
 
+#seo-audit {
+  scroll-margin-top: 8rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
