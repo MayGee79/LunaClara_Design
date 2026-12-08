@@ -1,7 +1,43 @@
-/* Formspree AJAX: queue the contact form init until the (deferred) library loads. */
+/* Formspree AJAX: queue the contact form init until the (deferred) library loads.
+   generate_lead is sent only after Formspree reports success, and only when the
+   visitor has already accepted analytics (see js/cookie-consent.js). */
+function lcAnalyticsConsent() {
+  try {
+    return localStorage.getItem("lc_analytics_consent");
+  } catch (err) {
+    return null;
+  }
+}
+
+function lcTrackGenerateLead(form) {
+  if (lcAnalyticsConsent() !== "accepted") return;
+  if (typeof window.gtag !== "function") return;
+  var sourceInput = form.querySelector('input[name="source"]');
+  var topicInput = form.querySelector('[name="topic"]');
+  window.gtag("event", "generate_lead", {
+    method: "contact_form",
+    lead_source: sourceInput && sourceInput.value ? sourceInput.value : "lunaclara.studio contact form",
+    form_id: form.id || "contact-form",
+    topic: topicInput && topicInput.value ? topicInput.value : undefined
+  });
+}
+
 if (document.getElementById("contact-form")) {
   window.formspree = window.formspree || function () { (window.formspree.q = window.formspree.q || []).push(arguments); };
-  window.formspree("initForm", { formElement: "#contact-form", formId: "mqegjlgr" });
+  window.formspree("initForm", {
+    formElement: "#contact-form",
+    formId: "mqegjlgr",
+    onSuccess: function () {
+      var form = document.getElementById("contact-form");
+      if (!form) return;
+      try {
+        lcTrackGenerateLead(form);
+      } catch (err) {
+        /* A tracking failure must not turn a successful send into an error. */
+      }
+      form.reset();
+    }
+  });
 }
 
 (function () {
@@ -23,7 +59,7 @@ if (document.getElementById("contact-form")) {
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    siteNav.querySelectorAll("a[href^=\"#\"]").forEach(function (link) {
+    siteNav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         siteNav.classList.remove("is-open");
         navToggle.setAttribute("aria-expanded", "false");
@@ -33,7 +69,9 @@ if (document.getElementById("contact-form")) {
 
   if (logoLink) {
     logoLink.addEventListener("click", function (e) {
-      // Always scroll to the true top (hash links can be “sticky”)
+      var href = logoLink.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return;
+      // Hash links can stick below the header; scroll to the true top instead.
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });

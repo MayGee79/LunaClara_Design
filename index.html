@@ -42,14 +42,29 @@
       { "@type": "AdministrativeArea", "name": "Surrey" },
       { "@type": "Country", "name": "United Kingdom" }
     ],
-    "address": { "@type": "PostalAddress", "addressRegion": "Surrey", "addressCountry": "GB" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Effingham",
+      "addressRegion": "Surrey",
+      "addressCountry": "GB"
+    },
     "priceRange": "£80–£1,500",
     "currenciesAccepted": "GBP",
     "knowsAbout": ["Web design", "Graphic design", "Logo design", "Brand identity", "Print design", "SEO", "Social media marketing"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web design", "url": "https://lunaclara.studio/web-design.html" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Graphic design and branding", "url": "https://lunaclara.studio/graphic-design.html" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Print design", "url": "https://lunaclara.studio/print-design.html" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social media and marketing", "url": "https://lunaclara.studio/digital-marketing.html" } }
+      ]
+    },
     "sameAs": [
-      "https://www.instagram.com/lunaclaradesignstudio",
       "https://www.facebook.com/profile.php?id=61574293211849",
-      "https://www.linkedin.com/company/lunaclara-design/"
+      "https://www.instagram.com/lunaclaradesignstudio",
+      "https://www.linkedin.com/company/lunaclara-design"
     ]
   }
   </script>
@@ -61,7 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=cursor14">
+  <link rel="stylesheet" href="css/styles.css?v=cursor15">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,6 +118,12 @@
           <li><a href="#portfolio" class="nav-btn">Portfolio</a></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
+        <ul class="nav-list nav-services">
+          <li><a href="web-design.html">Web design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="print-design.html">Print design</a></li>
+          <li><a href="digital-marketing.html">Digital marketing</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -143,7 +164,7 @@
         </header>
 
         <div class="service-block">
-          <h3 class="service-heading">Web design</h3>
+          <h3 class="service-heading"><a href="web-design.html">Web design</a></h3>
           <p class="service-blurb">Custom websites for small businesses and sole traders across Surrey and the UK. Built to look good, load fast, and actually work.</p>
           <div class="table-wrap">
             <table class="price-table">
@@ -181,8 +202,8 @@
         </div>
 
         <div class="service-block">
-          <h3 class="service-heading">Graphic design</h3>
-          <p class="service-blurb">Logos, brand identities, and print design that make your business memorable. Tailored to you, not off a template.</p>
+          <h3 class="service-heading"><a href="graphic-design.html">Graphic design</a></h3>
+          <p class="service-blurb">Logos, brand identities, and <a href="print-design.html">print design</a> that make your business memorable. Tailored to you, not off a template.</p>
           <div class="table-wrap">
             <table class="price-table">
               <thead>
@@ -204,7 +225,7 @@
                   <td class="price">£650</td>
                 </tr>
                 <tr>
-                  <td>Print Design</td>
+                  <td><a href="print-design.html">Print Design</a></td>
                   <td>Flyers, posters, brochures — priced per project</td>
                   <td class="price">From £80</td>
                 </tr>
@@ -219,7 +240,7 @@
         </div>
 
         <div class="service-block">
-          <h3 class="service-heading">Digital marketing</h3>
+          <h3 class="service-heading"><a href="digital-marketing.html">Digital marketing</a></h3>
           <p class="service-blurb">Social media, email, and SEO support to help your business get found and stay relevant.</p>
           <div class="table-wrap">
             <table class="price-table">
@@ -353,7 +374,7 @@
         </header>
 
         <div class="portfolio-grid">
-        <div class="portfolio-project">
+        <div class="portfolio-project" id="dragonfly">
           <h3 class="portfolio-project-title">Dragonfly Psychotherapy</h3>
           <p class="service-blurb">Brand identity, website, business cards, postcards, and book cover design and editing for a Surrey-based psychotherapy practice.</p>
           <p class="service-blurb"><strong>Services:</strong> Web design · Brand identity · Print design · Publishing</p>
@@ -380,7 +401,7 @@
           </div>
         </div>
 
-        <div class="portfolio-project">
+        <div class="portfolio-project" id="la-fontana">
           <h3 class="portfolio-project-title">La Fontana Beauty</h3>
           <p class="service-blurb">Brand identity, logo, business cards, loyalty reward cards, trifold brochure, and website for a beauty and wellness studio in Surrey.</p>
           <p class="service-blurb"><strong>Services:</strong> Web design · Brand identity · Logo design · Print design</p>
@@ -407,7 +428,7 @@
           </div>
         </div>
 
-        <div class="portfolio-project">
+        <div class="portfolio-project" id="maiven">
           <h3 class="portfolio-project-title">mAIven CIC</h3>
           <p class="service-blurb">Website design and build for an AI literacy consultancy serving education and clinical services across the UK.</p>
           <p class="service-blurb"><strong>Services:</strong> Web design</p>
@@ -501,6 +522,16 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p>&copy; <span id="year">2026</span> LunaClara Design</p>
+      <nav class="footer-nav" aria-label="Service pages">
+        <a href="web-design.html">Web design</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="graphic-design.html">Graphic design</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="print-design.html">Print design</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="digital-marketing.html">Digital marketing</a>
+      </nav>
+      <p class="footer-place">Based in Effingham, Surrey.</p>
       <p class="footer-legal">
         <a href="privacy.html">Privacy &amp; cookies</a>
         <span class="footer-sep" aria-hidden="true">·</span>
