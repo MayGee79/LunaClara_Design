@@ -1,5 +1,12 @@
 # LunaClara Design — change log
 
+## 2026-12-08 (local SEO)
+- Service pages: `web-design.html`, `graphic-design.html`, `print-design.html`, `digital-marketing.html`. Copy and prices taken from the homepage. Nav, footer, and service headings link to them. Homepage anchors kept.
+- Local: footer line “Based in Effingham, Surrey.” ProfessionalService JSON-LD now includes Effingham locality, Surrey areaServed (UK kept, because the site already says so), and the Facebook, Instagram, and LinkedIn sameAs links. No phone — there isn’t one on the site.
+- Contact form: `generate_lead` in GA4 only after a successful Formspree submit, and only if analytics cookies were accepted.
+- `sitemap.xml` lists the new pages with lastmod 2026-12-08. `robots.txt` already points at the sitemap.
+- Privacy notice mentions the lead event. CSS `?v=cursor15`.
+
 ## 2026-11-27 (security)
 - Formspree AJAX self-hosted and pinned: `js/vendor/formspree-ajax-1.1.5.js` (was floating `unpkg.com/@formspree/ajax@1`). Init stub moved into `js/main.js`.
 - Inline GA/consent scripts moved to `js/analytics-init.js` (home + privacy) so the CSP needs no inline-script allowance on main pages.
