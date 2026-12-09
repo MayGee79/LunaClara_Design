@@ -1159,6 +1159,17 @@ img.work-still {
       height: 100%;
       min-height: 0;
     }
+
+    /* Dragonfly's portrait frame is taller than the other cards. Keep those
+       cards at their own height instead of stretching them to match. */
+    #la-fontana,
+    #delightfully-decadent {
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      height: auto;
+      grid-template-rows: none;
+    }
   }
 }
 
@@ -1212,6 +1223,13 @@ img.work-still {
     height: min(36vh, 240px);
     max-height: min(36vh, 240px);
   }
+}
+
+/* Homepage Dragonfly: portrait slides set --slide-h from main.js so the
+   picture uses the card width. Landscape slides keep the short frame above. */
+#dragonfly .carousel-viewport.is-portrait {
+  height: var(--slide-h);
+  max-height: none;
 }
 
 /* On service pages the carousel shows a full portrait slide, the same scale as .work-still. */

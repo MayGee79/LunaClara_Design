@@ -5,6 +5,7 @@
 - Carousel keeps the four existing slides and adds three WebP slides after them: the Strength Beneath books by the fireplace, The Perch poster, and the Strength Beneath poster.
 - `digital-marketing.html`: Dragonfly Psychotherapy added beside Delightfully Decadent, with the four Strength Beneath launch and Christmas-offer campaign slides in the existing carousel, linking to `index.html#dragonfly`. On this page the carousel frame is the portrait 4:5 size of the posts, so they sit at the same scale as the still beside them. CSS `?v=cursor17` on this page.
 - `sitemap.xml`: homepage and digital marketing `lastmod` set to 2026-12-09.
+- Homepage Dragonfly carousel: portrait slides (the RSD books, the fireplace photo, and both posters) grow to the card width. Landscape slides stay in the short frame, still fully visible. Other project cards are not stretched to that taller frame. CSS `?v=cursor18`, `main.js?v=2` on the homepage.
 
 ## 2026-12-08 (Delightfully Decadent)
 - Portfolio: new homepage project `#delightfully-decadent` — SEO audit and Christmas Instagram posts. Services line: Social media · Marketing · SEO. Images are WebP (audit 1200×900, posts 1080×1350), with width, height, and lazy loading.

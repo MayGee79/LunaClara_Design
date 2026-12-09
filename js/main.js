@@ -90,8 +90,43 @@ if (document.getElementById("contact-form")) {
 
       var count = slides.length;
       var index = 0;
+      var fitPortrait = carousel.closest("#dragonfly");
+
+      function slideAspect(img) {
+        if (!img) return 0;
+        var nw = img.naturalWidth || parseInt(img.getAttribute("width"), 10) || 0;
+        var nh = img.naturalHeight || parseInt(img.getAttribute("height"), 10) || 0;
+        if (!nw || !nh) return 0;
+        return nw / nh;
+      }
+
+      /* Portrait slides on the homepage Dragonfly carousel grow to the card
+         width. Landscape slides leave the short CSS frame alone. */
+      function fitDragonflyPortrait() {
+        if (!fitPortrait) return;
+        var img = slides[index].querySelector("img");
+        var aspect = slideAspect(img);
+        if (!aspect || aspect >= 1) {
+          viewport.classList.remove("is-portrait");
+          viewport.style.removeProperty("--slide-h");
+          return;
+        }
+        var slideStyle = window.getComputedStyle(slides[index]);
+        var padX = parseFloat(slideStyle.paddingLeft) + parseFloat(slideStyle.paddingRight);
+        var padY = parseFloat(slideStyle.paddingTop) + parseFloat(slideStyle.paddingBottom);
+        var innerW = viewport.clientWidth - padX;
+        if (innerW < 1) return;
+        var borderY = viewport.offsetHeight - viewport.clientHeight;
+        var natural = innerW / aspect + padY + borderY;
+        /* Wide tablets would otherwise grow past a comfortable scroll.
+           Desktop cards are narrow enough that this cap does not kick in. */
+        var h = Math.round(Math.min(natural, 1100));
+        viewport.style.setProperty("--slide-h", h + "px");
+        viewport.classList.add("is-portrait");
+      }
 
       function layout() {
+        fitDragonflyPortrait();
         var w = viewport.offsetWidth;
         if (!w) return;
         for (var i = 0; i < slides.length; i++) {
@@ -136,6 +171,14 @@ if (document.getElementById("contact-form")) {
           });
         })(d);
         dotsRoot.appendChild(dot);
+      }
+
+      if (fitPortrait) {
+        for (var s = 0; s < slides.length; s++) {
+          var img = slides[s].querySelector("img");
+          if (!img || img.complete) continue;
+          img.addEventListener("load", layout);
+        }
       }
 
       window.addEventListener("resize", layout);
