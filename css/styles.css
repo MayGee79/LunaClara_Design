@@ -1214,6 +1214,23 @@ img.work-still {
   }
 }
 
+/* On service pages the carousel shows a full portrait slide, the same scale as .work-still. */
+.service-work-grid .carousel-viewport {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+}
+
+.service-work-grid .carousel-slide {
+  padding: 0;
+}
+
+.service-work-grid .carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .carousel-toolbar {
   display: flex;
   flex-wrap: wrap;

@@ -1,5 +1,11 @@
 # LunaClara Design — change log
 
+## 2026-12-09 (Dragonfly Psychotherapy)
+- Homepage `#dragonfly`: description and services line now cover the brand, website, print, all three book collections (covers, illustrations, editing and page layout), the Strength Beneath and The Perch posters, and the Meta campaigns. Services: Web design · Brand identity · Print design · Illustration · Publishing · Social media.
+- Carousel keeps the four existing slides and adds three WebP slides after them: the Strength Beneath books by the fireplace, The Perch poster, and the Strength Beneath poster.
+- `digital-marketing.html`: Dragonfly Psychotherapy added beside Delightfully Decadent, with the four Strength Beneath launch and Christmas-offer campaign slides in the existing carousel, linking to `index.html#dragonfly`. On this page the carousel frame is the portrait 4:5 size of the posts, so they sit at the same scale as the still beside them. CSS `?v=cursor17` on this page.
+- `sitemap.xml`: homepage and digital marketing `lastmod` set to 2026-12-09.
+
 ## 2026-12-08 (Delightfully Decadent)
 - Portfolio: new homepage project `#delightfully-decadent` — SEO audit and Christmas Instagram posts. Services line: Social media · Marketing · SEO. Images are WebP (audit 1200×900, posts 1080×1350), with width, height, and lazy loading.
 - `digital-marketing.html`: that project is the recent-work example. “SEO audit” links to `#seo-audit` on the SEO Audit package row. CSS `?v=cursor16` on this page so the new anchor clears the sticky header.
