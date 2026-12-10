@@ -1937,3 +1937,33 @@ img.work-still {
     animation: none;
   }
 }
+
+/* Service pages (graphic, print, web design): pin each still image and its
+   "See it on the homepage" link to the bottom of the card, so spare space sits
+   between the text and the picture and pictures in a row line up.
+   Scoped to .service-work-grid--stills-bottom so other pages are unaffected. */
+.service-work-grid--stills-bottom > .portfolio-project > img.work-still {
+  margin-top: auto;
+}
+/* Keep the original minimum gap (services line 1.125rem + image 0.75rem) on the
+   card with the longer text, where the auto margin collapses to 0. */
+.service-work-grid--stills-bottom > .portfolio-project > .service-blurb:has(+ img.work-still) {
+  margin-bottom: calc(1.125rem + 0.75rem);
+}
+
+/* Service pages (graphic, print, web design): crop the taller still of each pair
+   to the shorter one's aspect ratio, so the tops of the pictures line up as well
+   as the bottoms. CSS only; the image files are untouched.
+   Scoped to .service-work-grid--stills-bottom, which only those three pages use. */
+/* Graphic: Dragonfly business cards 1200x901 -> 895 tall; 3px off each edge (both plain background). */
+.service-work-grid--stills-bottom > .portfolio-project > img.work-still[src*="dragonfly/dragonfly-business-cards.webp"] {
+  object-view-box: inset(0.33296% 0 0.33296% 0);
+}
+/* Print: Dragonfly postcards 1200x897 -> 870 tall; 27px off the top (biscuits, already cut there). */
+.service-work-grid--stills-bottom > .portfolio-project > img.work-still[src*="dragonfly/dragonfly-postcards.webp"] {
+  object-view-box: inset(3.01003% 0 0 0);
+}
+/* Web: La Fontana website 1200x690 -> 655 tall; 35px off the bottom background. */
+.service-work-grid--stills-bottom > .portfolio-project > img.work-still[src*="la-fontana/la-fontana-website.webp"] {
+  object-view-box: inset(0 0 5.07246% 0);
+}

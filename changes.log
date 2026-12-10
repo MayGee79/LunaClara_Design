@@ -1,5 +1,11 @@
 # LunaClara Design — change log
 
+## 2026-12-10 (approved service-page copy and still alignment)
+- Homepage About list: “Plain English — always.” is now “Plain English — no jargon.”
+- `graphic-design.html`, `print-design.html`, `web-design.html`: Dragonfly Psychotherapy summary and Services line use the longer approved text. The recent-work grid has `service-work-grid--stills-bottom`.
+- `css/styles.css`: rules appended for that class only. Stills pin to the bottom of the card, and three images are cropped with `object-view-box`. Image files are unchanged.
+- Cache-bust: those three pages load `styles.css?v=cursor19` (they were `cursor15`; `cursor16`–`cursor18` were already used). Homepage stays `cursor18`. Digital marketing stays `cursor17`. Privacy stays `cursor15`.
+
 ## 2026-12-09 (Dragonfly Psychotherapy)
 - Homepage `#dragonfly`: description and services line now cover the brand, website, print, all three book collections (covers, illustrations, editing and page layout), the Strength Beneath and The Perch posters, and the Meta campaigns. Services: Web design · Brand identity · Print design · Illustration · Publishing · Social media.
 - Carousel keeps the four existing slides and adds three WebP slides after them: the Strength Beneath books by the fireplace, The Perch poster, and the Strength Beneath poster.
