@@ -1,5 +1,9 @@
 # LunaClara Design — change log
 
+## 2026-12-10 (homepage Recent work equal card height)
+- Homepage Recent work only, desktop (`min-width: 960px`): the three `.section-portfolio .portfolio-grid` cards share one height, and each carousel (picture and dots) sits at the bottom of its card. Slide sizes and crops are unchanged. No HTML, text, or image changes.
+- Cache-bust: homepage loads `styles.css?v=cursor20` (was `cursor18`). `cursor19` is already used by the graphic, print, and web design pages, so those stay as they are. Digital marketing stays `cursor17`. Privacy stays `cursor15`.
+
 ## 2026-12-10 (approved service-page copy and still alignment)
 - Homepage About list: “Plain English — always.” is now “Plain English — no jargon.”
 - `graphic-design.html`, `print-design.html`, `web-design.html`: Dragonfly Psychotherapy summary and Services line use the longer approved text. The recent-work grid has `service-work-grid--stills-bottom`.

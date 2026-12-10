@@ -1967,3 +1967,33 @@ img.work-still {
 .service-work-grid--stills-bottom > .portfolio-project > img.work-still[src*="la-fontana/la-fontana-website.webp"] {
   object-view-box: inset(0 0 5.07246% 0);
 }
+
+/* Homepage "Recent work" only: make the three project cards the same height on
+   desktop, with each carousel (picture + dots) at the bottom of its card, so the
+   spare space sits between the text and the picture. Carousel slide sizes and
+   crops are unchanged. Scoped to .section-portfolio .portfolio-grid, which only
+   the homepage uses. */
+@media (min-width: 960px) {
+  .section-portfolio .portfolio-grid > .portfolio-project,
+  .section-portfolio .portfolio-grid > #la-fontana,
+  .section-portfolio .portfolio-grid > #delightfully-decadent {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    height: auto;
+    grid-template-rows: none;
+  }
+
+  .section-portfolio .portfolio-grid > .portfolio-project > .portfolio-carousel {
+    flex: 0 0 auto;
+    height: auto;
+    margin-top: auto;
+  }
+
+  /* Dragonfly was a subgrid card, so it picked up the grid's 1rem row gap
+     (16px) between its title, text and carousel. Keep that spacing so the
+     Dragonfly card looks the same as before. */
+  .section-portfolio .portfolio-grid > #dragonfly {
+    row-gap: 1rem;
+  }
+}
