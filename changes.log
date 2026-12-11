@@ -1,5 +1,10 @@
 # LunaClara Design — change log
 
+## 2026-12-11 (graphic design work quote)
+- Graphic design Recent work: Sallie's quote sits in the work grid and spans the full row. The gap above it is the same 1.25rem as between the project cards, and the quote’s edges line up with the cards. Wording is unchanged. Homepage testimonials are unchanged.
+- Cause: `.testimonial-card { margin: 0 }` comes later than `.service-quote { margin-top: 1.5rem }` at the same specificity, so the quote had no gap. `max-width: 42rem` kept it narrower than the two-card row.
+- Cache-bust: graphic design loads `styles.css?v=cursor21` (was `cursor19`). Other pages stay on their current query strings.
+
 ## 2026-12-10 (homepage Recent work equal card height)
 - Homepage Recent work only, desktop (`min-width: 960px`): the three `.section-portfolio .portfolio-grid` cards share one height, and each carousel (picture and dots) sits at the bottom of its card. Slide sizes and crops are unchanged. No HTML, text, or image changes.
 - Cache-bust: homepage loads `styles.css?v=cursor20` (was `cursor18`). `cursor19` is already used by the graphic, print, and web design pages, so those stay as they are. Digital marketing stays `cursor17`. Privacy stays `cursor15`.

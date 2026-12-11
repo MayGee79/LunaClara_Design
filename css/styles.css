@@ -1105,9 +1105,15 @@ img.work-still {
   height: auto;
 }
 
-.service-quote {
-  margin-top: 1.5rem;
-  max-width: 42rem;
+/* A client quote under a service-page work row. It is a grid item so the gap
+   above it is the same 1.25rem as between the project cards, and it spans the
+   full row so its edges line up with them. .testimonial-card { margin: 0 }
+   later in this file used to cancel a margin-top on this quote, which left it
+   touching the cards. A 42rem max-width left it short of the row. */
+.service-work-grid > .testimonial-card.service-quote {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 0;
 }
 
 .work-link {
